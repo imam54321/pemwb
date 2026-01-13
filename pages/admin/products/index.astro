@@ -1,0 +1,32 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+
+
+const data = await fetch ('http://localhost:3000/product')
+const products = await data.json();
+---
+
+<DashboardLayout>
+    <h3>List Data Produk</h3>
+    <table>
+        <thead>
+            <tr>
+                <td>Nama</td>
+                <td>Price</td>
+            </tr>
+        </thead>
+        <tbody>
+             {
+                products.map((pro: any) => (
+                    <tr>
+                        <td>{pro.name}</td>
+                        <td>
+                            <a href={`/admin/products/edit/${pro.id}`}>Edit</a>
+                            <button onclick={`deleteItem(${pro.id})`}> Delete</button>
+                         </td>
+                    </tr>
+                 ))
+            }
+        </tbody>
+    </table>
+</DashboardLayout>

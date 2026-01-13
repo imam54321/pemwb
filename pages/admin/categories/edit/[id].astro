@@ -1,0 +1,33 @@
+---
+import DashboardLayout from "../../../../layouts/DashboardLayout.astro";
+
+const {id} = Astro.params;
+const data = await fetch (`http:localhost:3000/categories/${id}`);
+const category = await data.json();
+
+if(Astro.request.method === "POST"){
+    const formData = await Astro.request.formData();
+    const body = Object.fromEntries(formData);
+
+    await fetch(`http://localhost:3000/categories/${id}`,{
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(body)
+    })
+    return Astro.redirect("/admin/categories")
+}
+---
+ 
+<DashboardLayout>
+    <h2>Edit Data Category</h2>
+
+    <form method="POST">
+        <div>
+            <label for="name">Nama</label>
+            <input type="text" name="name" value={category.name} placeholder="Edit Nama">
+        </div>
+        <div>
+            <button type="submit">Update</button>
+        </div>
+    </form>
+</DashboardLayout>

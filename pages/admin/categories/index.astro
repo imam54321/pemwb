@@ -1,0 +1,50 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+
+const data = await fetch("http://localhost:3000/categories");
+const categories = await data.json();
+---
+
+<DashboardLayout>
+  <div class="flex justify-between items-center">
+    <h2>List data Category</h2>
+
+    <a href="/admin/categories/create" class="p-6 m-2 bg-amber-700 text-white"
+      >Buat Categori Baru</a
+    >
+  </div>
+
+  <table class= "gap-2">
+    <thead>
+      <tr>
+        <td>Name</td>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        categories.map((cat: any) => (
+          <tr>
+            <td>{cat.name}</td>
+            <td>
+                <a href={`/admin/categories/edit/${cat.id}`}>Edit</a>
+                <button onclick={`deleteItem(${cat.id})`}> Delete</button>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</DashboardLayout>
+
+
+<script is:inline>
+    async function deleteItem(id) {
+        if(confirm("Apakah Anda Yakin?")) {
+            await fetch(`http://localhost:3000/categories/${id}`,{
+                method : "DELETE"
+            })
+
+            location.reload()
+        }
+    }
+</script>

@@ -1,0 +1,26 @@
+---
+import DashboardLayout from "../../../layouts/DashboardLayout.astro";
+const data = await fetch ("http://localhost:3000/users")
+const users = await data.json()
+---
+
+<DashboardLayout>
+    <h3>List Data Users</h3>
+
+    <table>
+        <thead>
+            <tr>
+            <td>Name</td>
+            <td>Email</td>
+            </tr>
+        </thead>
+        <tbody>
+            {users.map((user : any) => (
+                <tr>
+                    <td>{user.nama}</td>
+                    <td>{user.email}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</DashboardLayout>
